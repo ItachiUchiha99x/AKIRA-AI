@@ -1,45 +1,187 @@
+
 # AKIRA AI — Advanced 3D Autonomous AI Assistant
 
 **Creator:** MD Riyad Ahammed  
-**Stack:** React + TypeScript + Vite + Three.js / React Three Fiber · Python FastAPI · SQLite (PostgreSQL-ready) · OpenRouter API · ElevenLabs Voice API
+**Project:** AKIRA AI  
+**Type:** Personal AI Assistant  
+**Stack:** React, TypeScript, Vite, Three.js, React Three Fiber, FastAPI, Python
 
-## Architecture
+---
 
-- **`backend/`** — FastAPI server with:
-  - Modular AI provider abstraction (`providers.py`): OpenRouter primary provider with strict free-model filtering (`pricing.prompt == 0 && pricing.completion == 0`), SSE streaming, and Gemini adapter scaffold.
-  - ElevenLabs voice proxy (`voice.py`) with browser Web Speech API fallback.
-  - SQLite persistence repository (`database.py`); note that hosted SQLite data can be ephemeral unless a persistent disk is configured.
-  - Safe modular tools (`tools.py`): AST-based math evaluator (no `eval()`), static code security reviewer, English/Bangla document analyzer, and in-memory password entropy auditor.
-  - Security layer (`security.py`): sliding-window rate limiter, security headers, strict CORS, input sanitization, and optional Bearer token auth.
-  - Automated tests (`tests/test_api.py`).
-- **`frontend/`** — React + TypeScript + Vite + React Three Fiber client scaffold (`AkiraAvatar.tsx`, typed SSE client `lib/api.ts`).
+## Overview
 
-## Local Quick Start
+AKIRA AI is a futuristic, web-based personal AI assistant designed with an interactive 3D interface, intelligent conversation capabilities, voice interaction, and modular AI tools.
 
-### 1. Backend
+The system uses OpenRouter as its AI provider and ElevenLabs for voice generation.
+
+## Core Features
+
+- Interactive 3D AI avatar.
+- Modern responsive user interface.
+- AI-powered conversations.
+- OpenRouter AI integration.
+- ElevenLabs voice integration.
+- Browser speech support.
+- Conversation history and memory.
+- Modular backend architecture.
+- Safe mathematical evaluation.
+- Rate limiting and security controls.
+- Mobile-friendly interface.
+
+## Project Architecture
+
+### Frontend
+
+Located in `frontend/`.
+
+- React
+- TypeScript
+- Vite
+- Three.js
+- React Three Fiber
+- Modern responsive UI
+
+### Backend
+
+Located in `backend/`.
+
+- Python
+- FastAPI
+- Modular AI provider system
+- OpenRouter integration
+- ElevenLabs voice proxy
+- SQLite persistence
+- Security and rate limiting
+- Modular tool system
+- Automated API tests
+
+## Requirements
+
+- Python 3.10+
+- Node.js 22+
+- npm
+- OpenRouter API key
+- ElevenLabs API key (optional)
+
+## Installation
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/ItachiUchiha99x/AKIRA-AI.git
+cd AKIRA-AI
+```
+
+### 2. Backend Setup
+
 ```bash
 cp backend/.env.example backend/.env
-# Add OPENROUTER_API_KEY and optionally ELEVENLABS_API_KEY to backend/.env
 pip install -r backend/requirements.txt
+```
+
+Configure your API keys inside `backend/.env`.
+
+Start the backend:
+
+```bash
 uvicorn backend.main:app --reload --port 8000
 ```
 
-### 2. Frontend
+### 3. Frontend Setup
+
+Open another terminal:
+
 ```bash
 cd frontend
 cp .env.example .env
-# Set VITE_API_BASE_URL=http://localhost:8000 in frontend/.env
 npm install
 npm run dev
 ```
 
-## Security Notice
-- Never place provider API keys or backend bearer tokens in frontend environment variables (`VITE_*`); these values are exposed in browser JavaScript.
-- Restrict all security auditing tools strictly to systems and code you own or have explicit permission to test.
+Configure the frontend API URL:
+
+```env
+VITE_API_BASE_URL=http://localhost:8000
+```
+
+## Environment Variables
+
+Backend configuration:
+
+```env
+OPENROUTER_API_KEY=your_openrouter_api_key
+ELEVENLABS_API_KEY=your_elevenlabs_api_key
+```
+
+Frontend configuration:
+
+```env
+VITE_API_BASE_URL=http://localhost:8000
+```
+
+Never expose private API keys in frontend code or public repositories.
 
 ## Deployment
-- **Backend (Render):** Use the included `render.yaml` blueprint and configure `OPENROUTER_API_KEY`, `CORS_ORIGINS`, and any optional voice credentials in Render Environment Variables.
-- **Frontend (Netlify):** Connect the repository (recommended) and let Netlify read `netlify.toml`. The base directory is `frontend`, build command is `npm run build`, and publish directory is `dist`. Set `VITE_API_BASE_URL` to the deployed backend origin (for example `https://your-service.onrender.com`, with no trailing slash).
-- The frontend does not send a static bearer token. Leave `AKIRA_API_TOKEN` unset for this public demo; enabling it requires a real user-authentication flow, not a token embedded in the frontend.
-- Drag-and-drop deploys do not execute the build command. Build locally with `cd frontend && npm ci && npm run build`, then deploy the generated `frontend/dist` directory.
-- If Netlify still fails, inspect the first actual compiler/dependency error in the deploy log; the summary exit code alone is not diagnostic.
+
+### Backend — Render
+
+- Deploy the backend using the included `render.yaml`.
+- Configure environment variables in Render.
+- Set the correct frontend URL in CORS settings.
+- Check the backend health endpoint after deployment.
+
+### Frontend — Netlify
+
+- Connect the GitHub repository.
+- Base directory: `frontend`
+- Build command: `npm run build`
+- Publish directory: `dist`
+- Node version: `22`
+
+Set the frontend environment variable:
+
+```env
+VITE_API_BASE_URL=https://your-backend-url.onrender.com
+```
+
+Replace the example URL with your actual Render backend URL.
+
+## Security
+
+- Keep API keys on the backend.
+- Never commit `.env` files.
+- Use environment variables for secrets.
+- Restrict access to authorized systems.
+- Apply rate limiting.
+- Validate user input.
+- Avoid unsafe code execution.
+- Configure CORS for trusted frontend origins.
+
+## Testing
+
+Run backend tests:
+
+```bash
+pytest backend/tests
+```
+
+Build frontend:
+
+```bash
+cd frontend
+npm install
+npm run build
+```
+
+## Project Creator
+
+**MD RIYAD AHAMMED**
+
+Creator and Developer of AKIRA AI.
+
+*Think Bigger. Build Beyond Limits.*
+
+---
+
+© 2026 MD Riyad Ahammed. All Rights Reserved.
+
